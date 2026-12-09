@@ -48,8 +48,8 @@
               '<button class="wm-x" id="wm-x" type="button" aria-label="Close this window">&times;</button>' +
               '<div class="wm-hero">' +
                 '<div class="wm-eyebrow">' + FB.icons.spark + 'One quick step</div>' +
-                '<h2 id="wm-title">Turn on Sage for your team</h2>' +
-                '<p class="wm-lede" id="wm-desc">Sage is GiraffeOne\'s AI assistant. It stays off until an admin connects an AI provider. Setup takes about 30 seconds, and you can switch providers any time.</p>' +
+                '<h2 id="wm-title">Turn on Arria for your team</h2>' +
+                '<p class="wm-lede" id="wm-desc">Arria is GiraffeOne\'s AI assistant. It stays off until an admin connects an AI provider. Setup takes about 30 seconds, and you can switch providers any time.</p>' +
               '</div>' +
               '<div class="wm-grid">' +
                 '<div class="wm-feat"><b>Ask your sprint</b><span>Get answers about blockers, scope and risk in plain language.</span></div>' +
@@ -105,7 +105,7 @@
         }
       });
 
-      FB.on('sage-click', open);
+      FB.on('arria-click', open);
       FB.on('connected', function () { close(false); });
 
       if (FB.store.get(PREF) !== '1') setTimeout(open, 350);

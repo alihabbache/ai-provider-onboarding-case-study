@@ -74,7 +74,7 @@
           '<div class="fb-logo">' + ICONS.logo + '<span>GiraffeOne</span></div>' +
           '<div class="fb-spacer"></div>' +
           '<button class="fb-icon-btn" aria-label="Search" type="button">' + ICONS.search + '</button>' +
-          '<button class="fb-sage-btn" id="fb-sage-btn" type="button">' + ICONS.spark + '<span>Sage</span><span class="fb-pill" id="fb-sage-pill">Setup needed</span></button>' +
+          '<button class="fb-arria-btn" id="fb-arria-btn" type="button">' + ICONS.spark + '<span>Arria</span><span class="fb-pill" id="fb-arria-pill">Setup needed</span></button>' +
           '<div class="fb-avatar" aria-label="Alex Morgan">AM</div>' +
         '</header>' +
         '<div class="fb-body">' +
@@ -157,10 +157,10 @@
     emit('menu', !!open);
   }
 
-  function renderSage() {
-    var b = $('fb-sage-btn');
+  function renderArria() {
+    var b = $('fb-arria-btn');
     b.classList.toggle('is-on', state.connected);
-    $('fb-sage-pill').textContent = state.connected ? 'Connected' : 'Setup needed';
+    $('fb-arria-pill').textContent = state.connected ? 'Connected' : 'Setup needed';
   }
 
   /* ---------- drawer ---------- */
@@ -222,13 +222,13 @@
     btn.disabled = true; btn.textContent = 'Testing connection…';
     setTimeout(function () {
       state.connected = true; state.provider = id;
-      $('fb-drawer-body').innerHTML = '<div class="fb-success"><div class="tick" aria-hidden="true">&#10003;</div><h3>' + esc(PROVIDERS[id].name) + ' connected</h3><p>Sage is now active for everyone in Atlas team.</p></div>';
+      $('fb-drawer-body').innerHTML = '<div class="fb-success"><div class="tick" aria-hidden="true">&#10003;</div><h3>' + esc(PROVIDERS[id].name) + ' connected</h3><p>Arria is now active for everyone in Atlas team.</p></div>';
       $('fb-drawer-cancel').hidden = true;
       btn.disabled = false; btn.textContent = 'Done';
       btn.onclick = closeDrawer;
       btn.removeEventListener('click', save);
       $('fb-int-rows').insertAdjacentHTML('beforeend', '<tr><td>' + esc(PROVIDERS[id].name) + '</td><td>AI provider</td><td><span class="fb-tag t-ok">Connected</span></td></tr>');
-      renderSage();
+      renderArria();
       emit('connected', { provider: id, name: PROVIDERS[id].name });
     }, 900);
   }
@@ -245,9 +245,9 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-stub]'), function (b) {
       b.addEventListener('click', function () { setMenu(false); toast(b.getAttribute('data-stub') + ' is not part of this prototype.'); });
     });
-    $('fb-sage-btn').addEventListener('click', function () {
-      if (state.connected) toast('Sage is ready. Ask anything about your sprint.');
-      else emit('sage-click');
+    $('fb-arria-btn').addEventListener('click', function () {
+      if (state.connected) toast('Arria is ready. Ask anything about your sprint.');
+      else emit('arria-click');
     });
     document.addEventListener('click', function (e) {
       if (state.menuOpen && !e.target.closest('.fb-menu-wrap') && !opts.keepMenuOpen) setMenu(false);
@@ -259,7 +259,7 @@
     reset.type = 'button'; reset.className = 'fb-reset'; reset.textContent = 'Reset demo';
     reset.addEventListener('click', function () { store.clearAll(); location.reload(); });
     document.body.appendChild(reset);
-    renderSage();
+    renderArria();
   }
 
   window.FB = {

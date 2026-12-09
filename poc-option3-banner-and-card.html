@@ -46,12 +46,12 @@
         if (FB.state.connected || FB.store.get(BANNER) === '1') { bannerSlot.innerHTML = ''; return; }
         bannerSlot.innerHTML =
           '<div class="bn" role="region" aria-label="Setup reminder">' +
-            '<span><b>Setup needed:</b> connect an AI provider to switch on Sage.</span><span class="sp"></span>' +
+            '<span><b>Setup needed:</b> connect an AI provider to switch on Arria.</span><span class="sp"></span>' +
             '<button class="fb-btn fb-btn-primary" id="bn-go" type="button">Connect now</button>' +
             '<button class="bn-x" id="bn-x" type="button" aria-label="Close this window">Close this window &times;</button>' +
           '</div>';
         document.getElementById('bn-go').addEventListener('click', function () { FB.openDrawer(); });
-        document.getElementById('bn-x').addEventListener('click', function () { FB.store.set(BANNER, '1'); renderBanner(); FB.toast('Banner hidden. Sage stays off until a provider is connected.'); });
+        document.getElementById('bn-x').addEventListener('click', function () { FB.store.set(BANNER, '1'); renderBanner(); FB.toast('Banner hidden. Arria stays off until a provider is connected.'); });
       }
 
       function tile(id, desc) {
@@ -61,19 +61,19 @@
       function renderCard() {
         if (FB.state.connected) {
           cardSlot.innerHTML =
-            '<div class="fb-card sc sc-done"><div class="sc-head"><div><h3>Sage is ready</h3><p>' + FB.esc(FB.providers[FB.state.provider].name) + ' is connected. Open Sage from the top bar to ask about your sprint.</p></div></div>' +
+            '<div class="fb-card sc sc-done"><div class="sc-head"><div><h3>Arria is ready</h3><p>' + FB.esc(FB.providers[FB.state.provider].name) + ' is connected. Open Arria from the top bar to ask about your sprint.</p></div></div>' +
             '<div class="sc-prog"><div class="fb-bar"><i style="width:100%"></i></div>2 of 2 complete</div></div>';
           return;
         }
         if (FB.store.get(CARD) === '1') {
           cardSlot.innerHTML =
-            '<div class="sc-undo"><span>Sage setup card hidden.</span><button class="fb-btn-link" id="sc-restore" type="button">Show setup card</button></div>';
+            '<div class="sc-undo"><span>Arria setup card hidden.</span><button class="fb-btn-link" id="sc-restore" type="button">Show setup card</button></div>';
           document.getElementById('sc-restore').addEventListener('click', function () { FB.store.set(CARD, ''); renderCard(); });
           return;
         }
         cardSlot.innerHTML =
-          '<div class="fb-card sc" role="region" aria-label="Set up Sage">' +
-            '<div class="sc-head"><div><h3>Get Sage working in about 30 seconds</h3><p>Sage drafts sprint plans, estimates stories and summarizes pull requests. Pick a provider to start. You will paste an API key on the next screen.</p></div>' +
+          '<div class="fb-card sc" role="region" aria-label="Set up Arria">' +
+            '<div class="sc-head"><div><h3>Get Arria working in about 30 seconds</h3><p>Arria drafts sprint plans, estimates stories and summarizes pull requests. Pick a provider to start. You will paste an API key on the next screen.</p></div>' +
             '<button class="fb-btn fb-btn-ghost" id="sc-x" type="button">Close this window</button></div>' +
             '<div class="sc-prog"><div class="fb-bar"><i style="width:50%"></i></div>1 of 2 complete: workspace created. Next: connect a provider.</div>' +
             '<div class="sc-tiles">' + tile('openai', 'GPT models') + tile('anthropic', 'Claude models') + tile('gemini', 'Gemini models') + '</div>' +
@@ -86,7 +86,7 @@
         document.getElementById('sc-x').addEventListener('click', function () { FB.store.set(CARD, '1'); renderCard(); });
       }
 
-      FB.on('sage-click', function () { FB.openDrawer(); });
+      FB.on('arria-click', function () { FB.openDrawer(); });
       FB.on('connected', function () { renderBanner(); renderCard(); });
       renderBanner();
       renderCard();

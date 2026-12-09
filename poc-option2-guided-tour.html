@@ -31,9 +31,9 @@
 
       var steps = [
         {
-          title: 'Meet Sage, your AI assistant',
-          body: 'Sage answers sprint questions, estimates stories and summarizes pull requests. It needs an AI provider before it can respond.',
-          targets: function () { return ['fb-sage-btn']; },
+          title: 'Meet Arria, your AI assistant',
+          body: 'Arria answers sprint questions, estimates stories and summarizes pull requests. It needs an AI provider before it can respond.',
+          targets: function () { return ['fb-arria-btn']; },
           pos: 'below',
           enter: function () { FB.closeDrawer(); FB.setMenu(false); FB.go('home'); FB.setSettings(false); }
         },
@@ -46,7 +46,7 @@
         },
         {
           title: 'Add an AI provider',
-          body: 'Choose Add integration, then AI provider. Chat and webhook integrations are separate and not needed for Sage.',
+          body: 'Choose Add integration, then AI provider. Chat and webhook integrations are separate and not needed for Arria.',
           targets: function () { return ['fb-add-btn', 'fb-add-menu']; },
           pos: 'left',
           enter: function () { FB.closeDrawer(); FB.go('integrations'); opts.keepMenuOpen = true; FB.setMenu(true); }
@@ -150,12 +150,12 @@
         FB.closeDrawer();
         FB.go('home');
         FB.setSettings(false);
-        var b = document.getElementById('fb-sage-btn'); if (b) b.focus();
+        var b = document.getElementById('fb-arria-btn'); if (b) b.focus();
       }
 
       window.addEventListener('resize', layout);
       document.addEventListener('keydown', function (e) { if (active && e.key === 'Escape') end(); });
-      FB.on('sage-click', start);
+      FB.on('arria-click', start);
       FB.on('connected', function () {
         if (!active) return;
         active = false;

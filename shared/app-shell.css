@@ -39,11 +39,11 @@ button { font: inherit; cursor: pointer; }
 .fb-icon-btn svg { width: 18px; height: 18px; }
 .fb-avatar { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--accent); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
 
-.fb-sage-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 13px; }
-.fb-sage-btn:hover { background: rgba(255,255,255,.26); }
-.fb-sage-btn svg { width: 14px; height: 14px; }
-.fb-sage-btn .fb-pill { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); text-transform: uppercase; letter-spacing: .4px; }
-.fb-sage-btn.is-on .fb-pill { background: var(--ok-soft); color: var(--ok); }
+.fb-arria-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 13px; }
+.fb-arria-btn:hover { background: rgba(255,255,255,.26); }
+.fb-arria-btn svg { width: 14px; height: 14px; }
+.fb-arria-btn .fb-pill { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); text-transform: uppercase; letter-spacing: .4px; }
+.fb-arria-btn.is-on .fb-pill { background: var(--ok-soft); color: var(--ok); }
 
 /* Body */
 .fb-body { flex: 1; display: flex; min-height: 0; }
