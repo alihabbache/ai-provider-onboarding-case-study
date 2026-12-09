@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product case study: Onboarding users to an AI feature</title>
+  <style>
+    :root { --ink:#0f172a; --ink-2:#475569; --ink-3:#94a3b8; --line:#e2e8f0; --bg:#f1f5f9; --accent:#4f46e5; --accent-hover:#4338ca; --accent-soft:#eef2ff; --ok:#059669; --warn:#b45309; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: var(--font); font-size: 14px; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+    button, a { font: inherit; }
+    :focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    header { background: var(--ink); color: #fff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; flex-shrink: 0; }
+    .ttl h1 { font-size: 15px; font-weight: 700; }
+    .ttl p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    nav { display: flex; gap: 4px; background: #1e293b; padding: 4px; border-radius: 8px; flex-wrap: wrap; }
+    nav button { background: transparent; border: none; color: #cbd5e1; padding: 7px 14px; font-size: 13px; font-weight: 500; border-radius: 6px; cursor: pointer; }
+    nav button:hover { background: rgba(255,255,255,.08); color: #fff; }
+    nav button[aria-selected="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+    .open { color: #fff; text-decoration: none; border: 1px solid #475569; background: #334155; padding: 7px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 500; }
+    .open:hover { background: #475569; }
+
+    main { flex: 1; min-height: 0; position: relative; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+    .doc { height: 100%; overflow-y: auto; background: #fff; padding: 36px 24px 56px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .eyebrow { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: 26px; line-height: 1.25; margin-bottom: 10px; }
+    h3 { font-size: 16px; margin: 30px 0 10px; }
+    .lede { color: var(--ink-2); line-height: 1.65; max-width: 720px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: #f8fafc; display: flex; flex-direction: column; }
+    .card h4 { font-size: 15px; margin: 6px 0; }
+    .card p { font-size: 13px; color: var(--ink-2); line-height: 1.5; flex: 1; }
+    .tag { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; letter-spacing: .4px; }
+    .card button { margin-top: 14px; align-self: flex-start; background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .card button:hover { background: var(--accent-hover); }
+    ul.plain { margin: 8px 0 0 18px; color: var(--ink-2); line-height: 1.7; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th { text-align: left; background: var(--ink); color: #fff; padding: 11px 12px; font-weight: 600; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    td:first-child { font-weight: 600; width: 22%; }
+    .callout { margin-top: 26px; border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 0 8px 8px 0; color: #312e81; line-height: 1.6; }
+    .callout.warn { border-left-color: var(--warn); background: #fffbeb; color: #78350f; }
+    .foot { margin-top: 36px; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 14px; }
+    @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } .doc { padding: 24px 16px 48px; } table { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="ttl">
+      <h1>Onboarding users to an AI feature: three prototype options</h1>
+      <p>Product management case study · fictional product "GiraffeOne" and AI assistant "Sage"</p>
+    </div>
+    <nav role="tablist" aria-label="Case study sections">
+      <button role="tab" id="tab-brief" aria-selected="true" aria-controls="panel-brief" data-key="brief">Brief</button>
+      <button role="tab" id="tab-opt1" aria-selected="false" aria-controls="panel-poc" data-key="opt1">1 · Welcome modal</button>
+      <button role="tab" id="tab-opt2" aria-selected="false" aria-controls="panel-poc" data-key="opt2">2 · Guided tour</button>
+      <button role="tab" id="tab-opt3" aria-selected="false" aria-controls="panel-poc" data-key="opt3">3 · Banner and card</button>
+      <button role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" data-key="compare">Compare and decide</button>
+    </nav>
+    <a class="open" id="open-link" href="poc-option1-welcome-modal.html" target="_blank" rel="noopener" hidden>Open in new tab</a>
+  </header>
+
+  <main>
+    <section class="doc" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+      <div class="wrap">
+        <div class="eyebrow">Problem framing</div>
+        <h2>Powerful AI features sit unused until an admin connects a provider</h2>
+        <p class="lede">GiraffeOne is a fictional team delivery platform. Its AI assistant, Sage, stays switched off until someone connects an AI provider (OpenAI, Claude, Gemini, Azure or a self-hosted model) under Settings. The setup is a few clicks, but nothing in the product tells a first-time user it exists.</p>
+
+        <h3>Goal</h3>
+        <p class="lede">Increase the share of new workspaces that connect a provider in their first session, without making the product feel pushy.</p>
+
+        <h3>Design principles</h3>
+        <ul class="plain">
+          <li><strong>User autonomy.</strong> Every option has an explicit "Close this window" action, and remembers that choice.</li>
+          <li><strong>Value first.</strong> Say what the user gets before asking for an API key.</li>
+          <li><strong>Shortest path.</strong> Land the user in the provider form, or show them how to reach it.</li>
+          <li><strong>Reversible.</strong> Dismissed prompts can come back from a clear, quiet entry point.</li>
+        </ul>
+
+        <h3>Three options explored</h3>
+        <div class="grid3">
+          <div class="card"><span class="tag">Option 1</span><h4>Welcome modal</h4><p>A focused dialog on first visit. Highest visibility, highest interruption.</p><button type="button" data-go="opt1">Try it</button></div>
+          <div class="card"><span class="tag">Option 2</span><h4>Guided tour</h4><p>Four spotlight steps that teach where provider settings live. Slower, but builds navigation knowledge.</p><button type="button" data-go="opt2">Try it</button></div>
+          <div class="card"><span class="tag">Option 3</span><h4>Banner and setup card</h4><p>A non-modal banner plus a dashboard card with one-click provider tiles. Lowest interruption.</p><button type="button" data-go="opt3">Try it</button></div>
+        </div>
+
+        <h3>How to review the prototypes</h3>
+        <ul class="plain">
+          <li>Each prototype is a working front-end mock. Nothing is sent or stored on a server.</li>
+          <li>Use <strong>Reset demo</strong> (bottom left of each prototype) to see the first-visit state again.</li>
+          <li>Clicking the Sage button in the top bar re-opens the prompt for options 1 and 2.</li>
+        </ul>
+
+        <div class="callout warn"><strong>About the numbers.</strong> This is a design exercise. The timings and impact ratings on the comparison tab are my reasoned estimates, not measured results. The experiment plan there shows how I would test them.</div>
+        <p class="foot">Fictional product and data. Not affiliated with any company.</p>
+      </div>
+    </section>
+
+    <iframe id="panel-poc" role="tabpanel" title="Prototype preview" hidden></iframe>
+
+    <section class="doc" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="wrap">
+        <div class="eyebrow">Trade-offs and decision</div>
+        <h2>Comparing the three options</h2>
+        <p class="lede">Ratings are qualitative and based on how each pattern behaves, not on user data.</p>
+
+        <table>
+          <thead><tr><th>Criteria</th><th>1 · Welcome modal</th><th>2 · Guided tour</th><th>3 · Banner and card</th></tr></thead>
+          <tbody>
+            <tr><td>Visibility to a first-time user</td><td>High: appears before anything else</td><td>High: spotlights real UI</td><td>Medium: sits in the normal page flow</td></tr>
+            <tr><td>Interruption</td><td>Blocks the page until closed</td><td>Blocks the page for 4 steps</td><td>None: page stays usable</td></tr>
+            <tr><td>Steps to a connected provider</td><td>2 clicks to the form</td><td>4 Next clicks, then the form</td><td>1 click to the form, with provider pre-selected</td></tr>
+            <tr><td>Teaches where settings live</td><td>No</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Risk</td><td>Dismissed by reflex; modal fatigue</td><td>Skipped by experienced users; most build and maintenance effort</td><td>Banner blindness</td></tr>
+            <tr><td>Build effort (relative)</td><td>Low</td><td>High (anchors to live UI)</td><td>Low to medium</td></tr>
+            <tr><td>Best fit</td><td>Admins who need a clear nudge</td><td>Teams new to the product's navigation</td><td>Busy users who dislike interruptions</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Recommendation</h3>
+        <div class="callout">Ship <strong>Option 3</strong> first. It has the lowest interruption and the shortest path, it is cheap to build, and it is safe to run to everyone. Test <strong>Option 1</strong> against it for workspace admins only. Keep <strong>Option 2</strong> as a help-menu "Take the tour" entry rather than an automatic experience.</div>
+
+        <h3>Experiment plan</h3>
+        <ul class="plain">
+          <li><strong>Primary metric:</strong> share of new workspaces with a connected provider within 7 days.</li>
+          <li><strong>Secondary:</strong> time from first login to connected; share of prompts dismissed; Sage weekly active users after connection.</li>
+          <li><strong>Guardrails:</strong> support tickets about the prompt, session length, and rate of "Don't show again".</li>
+          <li><strong>Design:</strong> A/B test with workspaces as the unit, admin role only for the modal arm, at least two full weekly cycles.</li>
+          <li><strong>Decision rule:</strong> adopt the arm that lifts the primary metric without raising any guardrail beyond a pre-agreed threshold.</li>
+        </ul>
+
+        <h3>Open questions</h3>
+        <ul class="plain">
+          <li>Who is allowed to connect a provider? Non-admins may need a "Request access" path instead.</li>
+          <li>How should the product behave if a key is revoked later?</li>
+          <li>Should the prompt differ for self-hosted model users?</li>
+        </ul>
+        <p class="foot">Fictional product and data. Ratings are estimates pending the experiment above.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var files = {
+        opt1: 'poc-option1-welcome-modal.html',
+        opt2: 'poc-option2-guided-tour.html',
+        opt3: 'poc-option3-banner-and-card.html'
+      };
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('nav [role="tab"]'));
+      var brief = document.getElementById('panel-brief');
+      var compare = document.getElementById('panel-compare');
+      var frame = document.getElementById('panel-poc');
+      var link = document.getElementById('open-link');
+
+      function show(key) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-key') === key;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+        });
+        brief.hidden = key !== 'brief';
+        compare.hidden = key !== 'compare';
+        var isPoc = !!files[key];
+        frame.hidden = !isPoc;
+        link.hidden = !isPoc;
+        if (isPoc) {
+          frame.setAttribute('aria-labelledby', 'tab-' + key);
+          frame.src = files[key];
+          link.href = files[key];
+        }
+        if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+      }
+
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.getAttribute('data-key')); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          var n = tabs[(i + d + tabs.length) % tabs.length];
+          n.focus(); show(n.getAttribute('data-key'));
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+        b.addEventListener('click', function () { show(b.getAttribute('data-go')); });
+      });
+
+      var start = location.hash.replace('#', '');
+      show(files[start] || start === 'compare' ? start : 'brief');
+    })();
+  </script>
+</body>
+</html>

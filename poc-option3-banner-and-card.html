@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding POC 3: Banner and setup card</title>
+  <link rel="stylesheet" href="shared/app-shell.css">
+  <style>
+    .bn { display: flex; align-items: center; gap: 12px; padding: 9px 16px; background: #fef3c7; color: #78350f; border-bottom: 1px solid #fde68a; font-size: 13px; }
+    .bn b { font-weight: 700; }
+    .bn .sp { flex: 1; }
+    .bn .fb-btn { padding: 5px 12px; }
+    .bn-x { background: none; border: none; color: #78350f; font-weight: 600; padding: 4px 6px; border-radius: 4px; }
+    .bn-x:hover { background: rgba(120,53,15,.1); }
+
+    .sc { margin-bottom: 18px; padding: 20px 22px; border-left: 4px solid var(--accent); }
+    .sc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .sc h3 { font-size: 16px; margin-bottom: 4px; }
+    .sc p { color: var(--ink-2); font-size: 13px; line-height: 1.5; max-width: 560px; }
+    .sc-prog { margin-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+    .sc-prog .fb-bar { flex: 0 0 160px; margin: 0; }
+    .sc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .sc-tile { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 14px; transition: border-color .15s, box-shadow .15s; }
+    .sc-tile:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(79,70,229,.14); }
+    .sc-tile b { display: block; font-size: 14px; margin-bottom: 2px; }
+    .sc-tile span { font-size: 12px; color: var(--ink-2); }
+    .sc-more { margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+    .sc-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin-bottom: 18px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; font-size: 12.5px; color: var(--ink-2); }
+    .sc-done { border-left-color: var(--ok); }
+    @media (max-width: 720px) { .sc-tiles { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="shared/app-shell.js"></script>
+  <script>
+    (function () {
+      var BANNER = 'p3-banner-hidden', CARD = 'p3-card-hidden';
+      FB.mount(document.getElementById('app'), {});
+
+      var bannerSlot = document.getElementById('fb-banner-slot');
+      var cardSlot = document.getElementById('fb-home-slot');
+
+      function renderBanner() {
+        if (FB.state.connected || FB.store.get(BANNER) === '1') { bannerSlot.innerHTML = ''; return; }
+        bannerSlot.innerHTML =
+          '<div class="bn" role="region" aria-label="Setup reminder">' +
+            '<span><b>Setup needed:</b> connect an AI provider to switch on Sage.</span><span class="sp"></span>' +
+            '<button class="fb-btn fb-btn-primary" id="bn-go" type="button">Connect now</button>' +
+            '<button class="bn-x" id="bn-x" type="button" aria-label="Close this window">Close this window &times;</button>' +
+          '</div>';
+        document.getElementById('bn-go').addEventListener('click', function () { FB.openDrawer(); });
+        document.getElementById('bn-x').addEventListener('click', function () { FB.store.set(BANNER, '1'); renderBanner(); FB.toast('Banner hidden. Sage stays off until a provider is connected.'); });
+      }
+
+      function tile(id, desc) {
+        return '<button class="sc-tile" type="button" data-p="' + id + '"><b>' + FB.providers[id].name + '</b><span>' + desc + '</span></button>';
+      }
+
+      function renderCard() {
+        if (FB.state.connected) {
+          cardSlot.innerHTML =
+            '<div class="fb-card sc sc-done"><div class="sc-head"><div><h3>Sage is ready</h3><p>' + FB.esc(FB.providers[FB.state.provider].name) + ' is connected. Open Sage from the top bar to ask about your sprint.</p></div></div>' +
+            '<div class="sc-prog"><div class="fb-bar"><i style="width:100%"></i></div>2 of 2 complete</div></div>';
+          return;
+        }
+        if (FB.store.get(CARD) === '1') {
+          cardSlot.innerHTML =
+            '<div class="sc-undo"><span>Sage setup card hidden.</span><button class="fb-btn-link" id="sc-restore" type="button">Show setup card</button></div>';
+          document.getElementById('sc-restore').addEventListener('click', function () { FB.store.set(CARD, ''); renderCard(); });
+          return;
+        }
+        cardSlot.innerHTML =
+          '<div class="fb-card sc" role="region" aria-label="Set up Sage">' +
+            '<div class="sc-head"><div><h3>Get Sage working in about 30 seconds</h3><p>Sage drafts sprint plans, estimates stories and summarizes pull requests. Pick a provider to start. You will paste an API key on the next screen.</p></div>' +
+            '<button class="fb-btn fb-btn-ghost" id="sc-x" type="button">Close this window</button></div>' +
+            '<div class="sc-prog"><div class="fb-bar"><i style="width:50%"></i></div>1 of 2 complete: workspace created. Next: connect a provider.</div>' +
+            '<div class="sc-tiles">' + tile('openai', 'GPT models') + tile('anthropic', 'Claude models') + tile('gemini', 'Gemini models') + '</div>' +
+            '<div class="sc-more">Using Azure or a self-hosted model? <button class="fb-btn-link" id="sc-other" type="button">See all providers</button></div>' +
+          '</div>';
+        Array.prototype.forEach.call(cardSlot.querySelectorAll('.sc-tile'), function (b) {
+          b.addEventListener('click', function () { FB.openDrawer(b.getAttribute('data-p')); });
+        });
+        document.getElementById('sc-other').addEventListener('click', function () { FB.openDrawer(); });
+        document.getElementById('sc-x').addEventListener('click', function () { FB.store.set(CARD, '1'); renderCard(); });
+      }
+
+      FB.on('sage-click', function () { FB.openDrawer(); });
+      FB.on('connected', function () { renderBanner(); renderCard(); });
+      renderBanner();
+      renderCard();
+    })();
+  </script>
+</body>
+</html>

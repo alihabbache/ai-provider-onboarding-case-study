@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding POC 2: Guided tour</title>
+  <link rel="stylesheet" href="shared/app-shell.css">
+  <style>
+    .tour-block { position: fixed; inset: 0; z-index: 99; background: transparent; }
+    .tour-spot { position: fixed; z-index: 100; border-radius: 8px; box-shadow: 0 0 0 9999px rgba(15,23,42,.62); pointer-events: none; transition: all .22s ease; outline: 2px solid #fff; }
+    .tour-pop { position: fixed; z-index: 102; width: 320px; max-width: calc(100vw - 24px); background: #fff; border-radius: 12px; box-shadow: 0 16px 48px rgba(15,23,42,.4); padding: 18px 18px 14px; }
+    .tour-pop h3 { font-size: 15px; margin-bottom: 6px; }
+    .tour-pop p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+    .tour-bars { display: flex; gap: 4px; margin: 0 0 12px; }
+    .tour-bars i { flex: 1; height: 4px; border-radius: 99px; background: var(--line); }
+    .tour-bars i.on { background: var(--accent); }
+    .tour-meta { font-size: 11.5px; color: var(--ink-3); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+    .tour-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 8px; }
+    .tour-foot .r { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="shared/app-shell.js"></script>
+  <script>
+    (function () {
+      var PREF = 'p2-done';
+      var opts = { keepMenuOpen: false };
+      FB.mount(document.getElementById('app'), opts);
+
+      var steps = [
+        {
+          title: 'Meet Sage, your AI assistant',
+          body: 'Sage answers sprint questions, estimates stories and summarizes pull requests. It needs an AI provider before it can respond.',
+          targets: function () { return ['fb-sage-btn']; },
+          pos: 'below',
+          enter: function () { FB.closeDrawer(); FB.setMenu(false); FB.go('home'); FB.setSettings(false); }
+        },
+        {
+          title: 'Open Installed integrations',
+          body: 'Provider connections live under Settings, then Installed integrations. We opened it for you.',
+          targets: function () { return ['fb-nav-settings', 'fb-subnav']; },
+          pos: 'right',
+          enter: function () { FB.closeDrawer(); FB.setMenu(false); FB.go('home'); FB.setSettings(true); }
+        },
+        {
+          title: 'Add an AI provider',
+          body: 'Choose Add integration, then AI provider. Chat and webhook integrations are separate and not needed for Sage.',
+          targets: function () { return ['fb-add-btn', 'fb-add-menu']; },
+          pos: 'left',
+          enter: function () { FB.closeDrawer(); FB.go('integrations'); opts.keepMenuOpen = true; FB.setMenu(true); }
+        },
+        {
+          title: 'Pick a provider and paste a key',
+          body: 'Choose OpenAI, Claude, Gemini, Azure or a self-hosted model, then paste an API key. You can change it later.',
+          targets: function () { return ['fb-drawer']; },
+          pos: 'drawer',
+          noBlock: true,
+          enter: function () { opts.keepMenuOpen = false; FB.go('integrations'); FB.setMenu(false); FB.openDrawer(); }
+        }
+      ];
+
+      var i = -1, active = false, els = {};
+
+      function el(tag, cls) { var e = document.createElement(tag); e.className = cls; return e; }
+
+      function unionRect(ids) {
+        var r = null;
+        ids.forEach(function (id) {
+          var n = document.getElementById(id);
+          if (!n || n.hidden) return;
+          var b = n.getBoundingClientRect();
+          if (!b.width && !b.height) return;
+          r = r ? { l: Math.min(r.l, b.left), t: Math.min(r.t, b.top), r: Math.max(r.r, b.right), b: Math.max(r.b, b.bottom) } : { l: b.left, t: b.top, r: b.right, b: b.bottom };
+        });
+        return r;
+      }
+
+      function layout() {
+        if (!active) return;
+        var s = steps[i], pad = 6;
+        var r = unionRect(s.targets());
+        if (!r) return;
+        var sp = els.spot;
+        sp.style.left = (r.l - pad) + 'px'; sp.style.top = (r.t - pad) + 'px';
+        sp.style.width = (r.r - r.l + pad * 2) + 'px'; sp.style.height = (r.b - r.t + pad * 2) + 'px';
+        var pop = els.pop, pw = pop.offsetWidth, ph = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+        var x, y;
+        if (s.pos === 'below') { x = r.r - pw; y = r.b + 16; }
+        else if (s.pos === 'right') { x = r.r + 16; y = r.t; }
+        else if (s.pos === 'left') { x = r.l - pw - 16; y = r.t; }
+        else { x = r.l - pw - 16; y = 80; }
+        x = Math.max(12, Math.min(x, vw - pw - 12));
+        y = Math.max(12, Math.min(y, vh - ph - 12));
+        pop.style.left = x + 'px'; pop.style.top = y + 'px';
+      }
+
+      function render() {
+        var s = steps[i];
+        els.block.hidden = !!s.noBlock;
+        var bars = steps.map(function (_, k) { return '<i class="' + (k <= i ? 'on' : '') + '"></i>'; }).join('');
+        els.pop.innerHTML =
+          '<div class="tour-bars" aria-hidden="true">' + bars + '</div>' +
+          '<div class="tour-meta">Step ' + (i + 1) + ' of ' + steps.length + '</div>' +
+          '<h3 id="tour-title">' + s.title + '</h3><p id="tour-body">' + s.body + '</p>' +
+          '<div class="tour-foot">' +
+            '<button class="fb-btn-link" id="tour-skip" type="button">Close this window</button>' +
+            '<div class="r">' +
+              (i > 0 ? '<button class="fb-btn fb-btn-ghost" id="tour-back" type="button">Back</button>' : '') +
+              (i < steps.length - 1 ? '<button class="fb-btn fb-btn-primary" id="tour-next" type="button">Next</button>' : '<button class="fb-btn fb-btn-ghost" id="tour-done" type="button">Got it</button>') +
+            '</div>' +
+          '</div>';
+        var q = function (id) { return document.getElementById(id); };
+        q('tour-skip').addEventListener('click', end);
+        if (q('tour-back')) q('tour-back').addEventListener('click', function () { go(i - 1); });
+        if (q('tour-next')) q('tour-next').addEventListener('click', function () { go(i + 1); });
+        if (q('tour-done')) q('tour-done').addEventListener('click', end);
+        (q('tour-next') || q('tour-done')).focus();
+      }
+
+      function go(n) {
+        i = n;
+        steps[i].enter();
+        render();
+        layout();
+        setTimeout(layout, 60);
+      }
+
+      function start() {
+        if (active || FB.state.connected) return;
+        active = true;
+        els.block = el('div', 'tour-block');
+        els.spot = el('div', 'tour-spot');
+        els.pop = el('div', 'tour-pop');
+        els.pop.setAttribute('role', 'dialog');
+        els.pop.setAttribute('aria-labelledby', 'tour-title');
+        els.pop.setAttribute('aria-describedby', 'tour-body');
+        document.body.appendChild(els.block); document.body.appendChild(els.spot); document.body.appendChild(els.pop);
+        go(0);
+      }
+
+      function end() {
+        if (!active) return;
+        active = false;
+        opts.keepMenuOpen = false;
+        FB.store.set(PREF, '1');
+        ['block', 'spot', 'pop'].forEach(function (k) { if (els[k]) els[k].remove(); });
+        FB.setMenu(false);
+        FB.closeDrawer();
+        FB.go('home');
+        FB.setSettings(false);
+        var b = document.getElementById('fb-sage-btn'); if (b) b.focus();
+      }
+
+      window.addEventListener('resize', layout);
+      document.addEventListener('keydown', function (e) { if (active && e.key === 'Escape') end(); });
+      FB.on('sage-click', start);
+      FB.on('connected', function () {
+        if (!active) return;
+        active = false;
+        FB.store.set(PREF, '1');
+        ['block', 'spot', 'pop'].forEach(function (k) { if (els[k]) els[k].remove(); });
+      });
+
+      if (FB.store.get(PREF) !== '1') setTimeout(start, 400);
+    })();
+  </script>
+</body>
+</html>
