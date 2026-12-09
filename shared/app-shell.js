@@ -32,6 +32,11 @@
     anthropic: { name: 'Anthropic Claude', models: ['Claude Sonnet', 'Claude Haiku', 'Claude Opus'], extra: null },
     gemini:    { name: 'Google Gemini',    models: ['Gemini Pro', 'Gemini Flash'], extra: null },
     azure:     { name: 'Azure OpenAI',     models: ['gpt-4.1 (deployment)', 'gpt-4.1-mini (deployment)'], extra: 'Resource endpoint' },
+    bedrock:   { name: 'AWS Bedrock',      models: ['Claude Sonnet', 'Amazon Nova Pro', 'Llama 3.3'], extra: 'AWS Region' },
+    mistral:   { name: 'Mistral AI',       models: ['Mistral Large', 'Mistral Small', 'Codestral'], extra: null },
+    groq:      { name: 'Groq',             models: ['Llama 3.3 70B', 'DeepSeek R1', 'Mixtral 8x7B'], extra: null },
+    deepseek:  { name: 'DeepSeek',         models: ['DeepSeek-V3', 'DeepSeek-R1'], extra: null },
+    cohere:    { name: 'Cohere',           models: ['Command R+', 'Command R'], extra: null },
     ollama:    { name: 'Ollama (self-hosted)', models: ['llama3.1', 'mistral', 'qwen2.5'], extra: 'Server URL' }
   };
 

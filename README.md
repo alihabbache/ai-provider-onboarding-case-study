@@ -6,7 +6,7 @@ Three interactive prototypes, plus a comparison and an experiment plan, for one 
 
 ## The problem
 
-Sage stays off until someone connects an AI provider (OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, or a self-hosted model) under **Settings → Installed integrations**. The setup takes a few clicks, but nothing in the product tells a first-time user it exists, so the feature goes unused.
+Sage stays off until someone connects an AI provider (OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS Bedrock, Mistral AI, Groq, DeepSeek, Cohere, or a self-hosted model like Ollama) under **Settings → Installed integrations**. The setup takes a few clicks, but nothing in the product tells a first-time user it exists, so the feature goes unused.
 
 **Goal:** raise the share of new workspaces that connect a provider in their first session, without making the product feel pushy.
 

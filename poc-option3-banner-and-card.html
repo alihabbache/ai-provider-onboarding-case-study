@@ -77,7 +77,7 @@
             '<button class="fb-btn fb-btn-ghost" id="sc-x" type="button">Close this window</button></div>' +
             '<div class="sc-prog"><div class="fb-bar"><i style="width:50%"></i></div>1 of 2 complete: workspace created. Next: connect a provider.</div>' +
             '<div class="sc-tiles">' + tile('openai', 'GPT models') + tile('anthropic', 'Claude models') + tile('gemini', 'Gemini models') + '</div>' +
-            '<div class="sc-more">Using Azure or a self-hosted model? <button class="fb-btn-link" id="sc-other" type="button">See all providers</button></div>' +
+            '<div class="sc-more">Using Azure, Bedrock, Mistral, Groq, DeepSeek, Cohere or Ollama? <button class="fb-btn-link" id="sc-other" type="button">See all providers</button></div>' +
           '</div>';
         Array.prototype.forEach.call(cardSlot.querySelectorAll('.sc-tile'), function (b) {
           b.addEventListener('click', function () { FB.openDrawer(b.getAttribute('data-p')); });
